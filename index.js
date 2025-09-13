@@ -1,0 +1,27 @@
+const express = require('express');
+const app = express();
+const cors = require("cors");
+const dotEnv = require("dotenv")
+
+dotEnv.config()
+
+const PORT = 3000;
+
+app.use(express.json());
+app.use(cors());
+
+const db = require("./models");
+
+// Routers
+const routes = require("./routes/index.routes");
+app.use("/api", routes);
+
+
+db.sequelize.sync({ alter: true }).then(() => {
+    app.listen(PORT, () => {
+        console.log("SERVER RUNNING ON PORT 3000");
+    });
+
+    // app.listen(PORT,HOST,() => console.log(`Server running on ${HOST} at ${PORT}`));
+})
+ 
